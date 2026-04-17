@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - AirlinesBook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="logo">
+        <h1><span>Airlines</span>Book</h1>
+      </div>
+
+      <div class="auth-header">
+        <h2>Welcome Back</h2>
+        <p>Please sign in to your account</p>
+      </div>
+
+      <div class="tabs">
+        <button id="tabLogin" class="active">Login</button>
+        <button id="tabRegister">Register</button>
+      </div>
+
+      <div id="loginForm" class="form">
+        <div class="input-group">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="Enter your email" required />
+        </div>
+        <div class="input-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter your password" required />
+        </div>
+        <button id="btnLogin" class="btn-primary">Sign In</button>
+      </div>
+
+      <div id="registerForm" class="form hidden">
+        <div class="input-group">
+          <label for="registerName">Full Name</label>
+          <input id="registerName" type="text" placeholder="Enter your full name" required />
+        </div>
+        <div class="input-group">
+          <label for="registerEmail">Email Address</label>
+          <input id="registerEmail" type="email" placeholder="Enter your email" required />
+        </div>
+        <div class="input-group">
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" type="password" placeholder="Create a password" required />
+        </div>
+        <button id="btnRegister" class="btn-primary">Create Account</button>
+      </div>
+
+      <div id="authMessage" class="message"></div>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

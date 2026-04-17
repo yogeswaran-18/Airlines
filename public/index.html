@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakeMyTrip Clone - Flights</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <h1><span>Airlines</span>Book</h1>
+      </div>
+      <div class="user-actions">
+        <div id="userPanel" class="user-info hidden">
+          <span id="userName"></span>
+          <button id="btnLogout" class="btn-logout">Logout</button>
+        </div>
+        <div id="loginLink" class="login-link">
+          <a href="login.html">Login / Register</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-section">
+      <div class="hero-bg"></div>
+      
+      <!-- Overlaying Search Widget -->
+      <section id="searchSection" class="search-widget hidden">
+        <div class="search-header">
+          <div class="flight-type-selector">
+            <span class="active">ONE WAY</span>
+            <span>ROUND TRIP</span>
+            <span>MULTI CITY</span>
+          </div>
+          <p>Book International and Domestic Flights</p>
+        </div>
+        
+        <div class="search-inputs">
+          <div class="input-group">
+            <label>FROM</label>
+            <input id="sourceInput" placeholder="Enter City or Airport" />
+          </div>
+          <div class="input-group">
+            <label>TO</label>
+            <input id="destinationInput" placeholder="Enter City or Airport" />
+          </div>
+          <div class="input-group">
+            <label>DEPARTURE</label>
+            <input id="dateInput" type="date" />
+          </div>
+        </div>
+        <div class="search-action">
+          <button id="btnSearch" class="btn-search">SEARCH</button>
+        </div>
+      </section>
+
+      <!-- Auth section removed - now on separate login page -->
+    </div>
+
+    <div class="content-container">
+      <div id="results" class="results-container"></div>
+
+      <section id="bookingSection" class="dashboard-section hidden">
+        <h2>My Trips</h2>
+        <div id="myBookings" class="bookings-grid"></div>
+      </section>
+
+      <section id="adminSection" class="admin-section hidden">
+        <h2>Admin Dashboard</h2>
+        <div class="admin-login-bar">
+          <input id="adminKey" type="password" placeholder="Enter Admin Key" />
+          <button id="btnAdminLogin" class="btn-secondary">Access Admin</button>
+        </div>
+        <div id="adminPanel" class="admin-panel hidden">
+          <div class="admin-card">
+            <h3>Add New Flight</h3>
+            <div class="admin-form-grid">
+              <input id="flightAirline" placeholder="Airline Name" />
+              <input id="flightSource" placeholder="Source City" />
+              <input id="flightDestination" placeholder="Destination City" />
+              <input id="flightDate" type="date" />
+              <input id="flightDeparture" type="time" />
+              <input id="flightArrival" type="time" />
+              <input id="flightSeats" type="number" placeholder="Total Seats" min="1" />
+              <input id="flightPrice" type="number" placeholder="Price ($)" step="0.01" />
+              <button id="btnAddFlight" class="btn-primary">Save Flight</button>
+            </div>
+          </div>
+          
+          <div class="admin-card">
+            <h3>All Bookings Overview</h3>
+            <div id="allBookings" class="all-bookings-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <div id="flightModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Complete Your Booking</h2>
+        <span id="closeModal" class="close">&times;</span>
+      </div>
+      <div id="flightDetails" class="modal-flight-summary"></div>
+      <div class="booking-form">
+        <div class="input-row">
+          <div class="input-col">
+            <label>Seat Number</label>
+            <input id="seatInput" placeholder="e.g. 12A, 14F" />
+          </div>
+          <div class="input-col">
+            <label>Payment Method</label>
+            <select id="paymentMode">
+              <option value="card">Credit/Debit Card</option>
+              <option value="upi">UPI</option>
+              <option value="cash">Pay at Counter</option>
+            </select>
+          </div>
+        </div>
+        <button id="btnConfirmBooking" class="btn-booking">CONFIRM PAYMENT</button>
+        <div id="bookingMessage" class="message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
